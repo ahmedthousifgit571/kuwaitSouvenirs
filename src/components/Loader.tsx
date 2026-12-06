@@ -108,9 +108,6 @@ export default function Loader() {
           snip.pause();
           snipB.pause();
           rollIn.pause();
-          try {
-            sessionStorage.setItem('ks-intro', '1');
-          } catch {}
           lenisRef.current?.start();
           setGone(true);
         },

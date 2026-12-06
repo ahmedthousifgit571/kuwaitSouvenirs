@@ -16,8 +16,9 @@ export const viewport: Viewport = {
   themeColor: '#cf1830',
 };
 
-// Runs before paint: skip the loader on a repeat visit in this tab, or when motion is reduced.
-const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('ks-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='skip'}}catch(e){}`;
+// Runs before paint: skip the loader only when the user prefers reduced motion.
+// It plays on every load and refresh otherwise.
+const introScript = `try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='skip'}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
